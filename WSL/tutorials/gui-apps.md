@@ -76,7 +76,7 @@ You can run the following commands from your Linux terminal to download and inst
 > [!NOTE]
 > Support for GUI apps on WSL does not provide a full desktop experience. It relies on Windows desktop, so installing desktop-focused tools or apps may not be supported. To request additional support, you can file an issue in the [WSLg repo on GitHub](https://github.com/microsoft/wslg/issues).
 
-### Update the packages in your distribution
+### Update the package information in your distribution
 
 ```bash
 sudo apt update
