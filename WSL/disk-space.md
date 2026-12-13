@@ -1,7 +1,7 @@
 ---
 title: How to manage WSL disk space
-description: Learn how to check the amount of disk space available, expand the size of the Virtual Hard Disk (VHD), repair a VHD mounting or read-only error, and locate the .vhdx file and disk path for Linux distributions installed with WSL 2.
-ms.date: 02/05/2025
+description: Learn how to check the amount of disk space available, expand or reduce the size of the Virtual Hard Disk (VHD), repair a VHD mounting or read-only error, and locate the .vhdx file and disk path for Linux distributions installed with WSL 2.
+ms.date: 12/14/2026
 ms.topic: how-to
 ---
 
@@ -11,6 +11,7 @@ This guide covers how to manage the disk space used by Linux distributions insta
 
 - [How to check the amount of disk space available in the VHD](#how-to-check-your-available-disk-space)
 - [How to expand the size of the VHD](#how-to-expand-the-size-of-your-wsl-2-virtual-hard-disk)
+- [How to reduce the size of the VHD](#how-to-reduce-the-size-of-your-wsl-2-virtual-hard-disk)
 - [How to repair the VHD if an error occurs](#how-to-repair-a-vhd-mounting-error)
 - [How to locate the .vhdx file and disk path for any installed Linux distributions](#how-to-locate-the-vhdx-file-and-disk-path-for-your-linux-distribution)
 
@@ -139,6 +140,66 @@ The virtual drive (ext4.vhdx) for this Linux distribution has now successfully b
 
 > [!IMPORTANT]
 > We recommend that you do not modify, move, or access the WSL related files located inside of your `AppData` folder using Windows tools or editors. Doing so could cause your Linux distribution to become corrupted. If you would like to access your Linux files from Windows, that is possible via the path `\\wsl$\<distribution-name>\`. Open your WSL distribution and enter `explorer.exe .` to view that folder. To learn more, see the blog post: [Accessing Linux files from Windows](https://devblogs.microsoft.com/commandline/whats-new-for-wsl-in-windows-10-version-1903/#accessing-linux-files-from-windows).
+
+## How to reduce the size of your WSL 2 Virtual Hard Disk
+
+The VHD for a WSL 2 Linux distribution grows as you add files, but it does not shrink when you delete them. Space freed inside the distribution stays allocated in the *ext4.vhdx* file on your Windows drive until the file is compacted.
+
+### Compact the VHD using `wsl --manage`
+
+The `wsl --manage <distribution name> --compact` command compacts the VHD of a WSL 2 Linux distribution. It is available in WSL release 3.0.1 and higher. It was first included in the pre-release 2.9.8 ([pull request #40481](https://github.com/microsoft/WSL/pull/40481)). To check your WSL version, run `wsl --version`. To update, run `wsl --update`.
+
+To compact the VHD, run `wsl --manage <distribution name> --compact`. WSL then:
+
+1. Terminates the distribution, if it is running.
+2. Attempts to trim the file system, so that blocks freed inside the distribution are marked as unused in the VHD. This step is best effort. If it fails, compaction continues without it.
+3. Compacts the *.vhdx* file using the Windows virtual disk API.
+
+Other running distributions don't need to be shut down, so you don't need to run `wsl.exe --shutdown` first. The command only supports WSL 2 distributions, and it does not support distributions that use a *.vhd* file.
+
+> [!NOTE]
+> The amount of space that is reclaimed depends on how much data was deleted and how it is laid out in the VHD. In some cases, little or no space is reclaimed. To follow the discussion about reclaiming disk space automatically, see [issue #4699](https://github.com/microsoft/WSL/issues/4699).
+
+### Sparse VHD
+
+WSL can set the VHD of a distribution to be *sparse*, so that disk space is reclaimed automatically as files are deleted. To set a distribution's VHD to sparse, run `wsl --manage <distribution name> --set-sparse true`. To make any newly created VHD sparse, use the [`sparseVhd` setting](./wsl-config.md#experimental-settings) in the `.wslconfig` file.
+
+> [!WARNING]
+> Sparse VHD support is experimental. If you encounter unexpected behavior, file an issue at [https://github.com/microsoft/WSL](https://github.com/microsoft/WSL). Sparse VHDs have been reported to become corrupted in some cases (see [issue #10609](https://github.com/microsoft/WSL/issues/10609)). Back up your data before you use this setting.
+
+### Compact the VHD manually
+
+If you can't use `wsl --manage --compact`, you can compact the *.vhdx* file with a Windows tool. Both tools require that the virtual disk isn't in use.
+
+1. Run `fstrim` inside the distribution, so that blocks freed inside the distribution are marked as unused in the VHD. WSL doesn't mount the distribution's file system with the `discard` option, so without this step compaction may reclaim little space:
+
+    ```powershell
+    wsl.exe -d <distribution-name> -u root fstrim -a
+    ```
+
+2. Terminate all WSL instances using the command `wsl.exe --shutdown`
+
+3. Copy the path to the *ext4.vhdx* file. For help, see [How to locate the vhdx file and disk path for your Linux distribution](#how-to-locate-the-vhdx-file-and-disk-path-for-your-linux-distribution).
+
+4. Compact the file using one of the following tools. Open the command line with administrator privileges.
+
+    - **diskpart**: The [compact vdisk](/windows-server/administration/windows-commands/compact-vdisk) command can only compact dynamically expanding VHDs that are detached or attached as read-only.
+
+        ```cmd
+        diskpart
+        ```
+
+        ```cmd
+        Select vdisk file="<pathToVHD>"
+        compact vdisk
+        exit
+        ```
+
+    - **Optimize-VHD**: The [Optimize-VHD](/powershell/module/hyper-v/optimize-vhd) cmdlet is part of the Hyper-V PowerShell module, which isn't available on all Windows editions. The virtual hard disk must not be attached or must be attached in read-only mode.
+
+        ```powershell
+        Optimize-VHD -Path "<pathToVHD>" -Mode Full
+        ```
 
 ## How to repair a VHD mounting error
 
