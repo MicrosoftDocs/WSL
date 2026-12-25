@@ -16,7 +16,7 @@ WSL plugins provide these core functionalities:
 - Allows applications to specify a Windows executable that starts when the WSL virtual machine is started
 - The Windows executable can create Linux processes inside of WSL, and it can communicate directly to them using a virtualized socket
 
-Using these, Windows applications can build ontop of WSL experiences and provide additional functionality related to the Windows Subsystem for Linux.
+Using these, Windows applications can build on top of WSL experiences and provide additional functionality related to the Windows Subsystem for Linux.
 
 ## Installing a Plugin
 
@@ -30,7 +30,7 @@ To start a plugin project  you will need to build a Win32 dll. The simplest way 
 
 When you open the project please navigate to the [`dllmain.cpp`](https://github.com/microsoft/wsl-plugin-sample/blob/main/plugin.cpp) file  and you will see the list of functions available to WSL plugins.
 
-You can then press the "Build" tab and build your project, which will output a DLL ready you to use, likely under `wsl-plugin-sample\x64\Debug\WSLPluginSample.dll`.
+You can then press the "Build" tab and build your project, which will output a DLL ready for you to use, likely under `wsl-plugin-sample\x64\Debug\WSLPluginSample.dll`.
 
 ### Testing your Plugin
 
@@ -46,7 +46,7 @@ Open an elevated PowerShell Window and [enable test signing](/windows-hardware/d
 Bcdedit.exe -set TESTSIGNING ON
 ```
 
-Once test signing is enabled (A reboot may required), in an elevated PowerShell command prompt that is at the directory of your WSLPluginSample.dll file created above we will create a WSL test certificate:
+Once test signing is enabled (A reboot may be required), in an elevated PowerShell command prompt that is at the directory of your WSLPluginSample.dll file created above we will create a WSL test certificate:
 
 ```powershell
 # Create the cert
@@ -63,7 +63,7 @@ Set-AuthenticodeSignature -FilePath "C:\dev\Path\To\Your\WSLPlugin.dll" -Certifi
 Last import the certificate to the Trusted Root Certification Authority:
 
 ```powershell
-Import-Certificate -FilePath ".\$certname.cer" -CertStoreLocation Cert:\LocalMachine\Root"
+Import-Certificate -FilePath ".\$certname.cer" -CertStoreLocation "Cert:\LocalMachine\Root"
 ```
 
 See the [how to create a self signed certificate](/entra/identity-platform/howto-create-self-signed-certificate) docs page for more info.
