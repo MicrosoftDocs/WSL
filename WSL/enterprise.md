@@ -1,7 +1,7 @@
 ---
 title: Set up Windows Subsystem for Linux for your company
 description: Resources and instructions on how to best use the Windows Subsystem for Linux in an Enterprise environment.
-ms.date: 08/16/2024
+ms.date: 12/28/2026
 ms.topic: article
 ---
 
@@ -53,6 +53,12 @@ Additionally, we recommend configuring [settings under `[wsl2]` in the `.wslconf
 #### Auto proxy
 
 `autoProxy=true` enforces WSL to use Windows' HTTP proxy information. We recommend turning this setting on when using a proxy on Windows, as it will make that proxy automatically apply to your WSL distributions.
+
+## Manage WSL container workloads
+
+If your organization runs Linux containers through WSL, start with the [WSL container overview](./wsl-container.md) and [container tutorial](./tutorials/wsl-containers.md). WSL containers require WSL version 2.9.3 or later; the earlier prerequisites in this article aren't sufficient for this feature.
+
+Use the [WSL container policies in Intune](./intune.md#full-list-of-available-settings) to control whether users and Windows applications can run WSL containers, request privileged containers or additional Linux capabilities, and pull images from specified registries. These controls apply to WSL container workloads, not to arbitrary imported WSL distributions. For container resource limits and storage configuration, see [WSL container settings](./wsl-container-settings.md).
 
 ## Creating a custom WSL image
 
