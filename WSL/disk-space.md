@@ -114,7 +114,7 @@ To expand the VHD size for a Linux distribution using manual steps:
       exit
       ```
 
-10. Launch this Linux distribution. *(Ensure it is running in WSL 2. You can confirm this using the command: `wsl.exe -l -v`. WSL 1 is not supported).*
+10. Run `wsl.exe --shutdown` again so that WSL detects the new disk size, then launch this Linux distribution. *(Ensure it is running in WSL 2. You can confirm this using the command: `wsl.exe -l -v`. WSL 1 is not supported).*
 11. From your WSL distribution command line, find the name of the disk that holds this distribution. The output will look like `/dev/sdX` (with the X representing any other character).
 
     ```bash
