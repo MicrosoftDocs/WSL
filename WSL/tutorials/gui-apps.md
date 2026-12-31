@@ -1,7 +1,7 @@
 ---
 title: Run Linux GUI apps with WSL
 description: Learn how WSL support running Linux GUI apps.
-ms.date: 06/08/2025
+ms.date: 12/30/2026
 ms.topic: how-to
 ---
 
@@ -33,6 +33,9 @@ You can now integrate both Windows and Linux applications into your workflow for
   - [**Intel** GPU driver](https://downloadcenter.intel.com)
   - [**AMD** GPU driver](https://www.amd.com/support/download/drivers.html)
   - [**NVIDIA** GPU driver](https://www.nvidia.com/drivers)
+
+  > [!NOTE]
+  > Install the Windows version of the driver, on Windows. Don't install a Linux display driver inside your WSL distribution. For NVIDIA GPUs, you don't need the CUDA Toolkit to run Linux GUI apps. To use CUDA in WSL, see the [NVIDIA CUDA on WSL User Guide](https://docs.nvidia.com/cuda/wsl-user-guide/index.html).
 
 ### Fresh install - No prior WSL installation
 
