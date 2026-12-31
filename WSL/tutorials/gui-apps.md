@@ -110,7 +110,7 @@ To launch, enter: `gimp`
 Nautilus, also known as GNOME Files, is the file manager for the GNOME desktop. (Similar to Windows File Explorer).
 
 ```bash
-sudo apt install nautilus -y
+sudo apt install nautilus dbus-x11 -y
 ```
 
 To launch, enter: `nautilus`
