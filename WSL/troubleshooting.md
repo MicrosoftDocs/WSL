@@ -1,7 +1,7 @@
 ---
 title: Troubleshooting Windows Subsystem for Linux
 description: Provides detailed information about common errors and issues people run into while running Linux on the Windows Subsystem for Linux. 
-ms.date: 04/15/2026
+ms.date: 12/30/2026
 ms.topic: troubleshooting-general
 ---
 
@@ -214,6 +214,28 @@ Please enable the Virtual Machine Platform Windows feature and ensure virtualiza
 
 Learn more about how to [Configure Nested Virtualization](/virtualization/hyper-v-on-windows/user-guide/nested-virtualization#configure-nested-virtualization) when running Hyper-V in a Virtual Machine.
 
+### WSL has no network connection because Virtual Machine Platform is not enabled
+
+The default (NAT) and mirrored networking modes in WSL 2 rely on Windows services provided by the **Virtual Machine Platform** Windows feature. If it is not enabled, WSL may start without a network connection. In some cases, WSL displays this warning:
+
+```output
+Failed to start virtual networking - please install the optional component Virtual Machine Platform by running: wsl.exe --install --no-distribution
+```
+
+To enable the feature:
+
+1. Open PowerShell as Administrator and run:
+
+    ```powershell
+    wsl.exe --install --no-distribution
+    ```
+
+2. Restart your machine.
+
+You can also select **Virtual Machine Platform** in "Turn Windows features on or off". On a managed device, your administrator may need to enable it.
+
+The full **Hyper-V** feature is not required, and enabling it without Virtual Machine Platform may not restore the connection. See [Does WSL 2 use Hyper-V?](./faq.yml#does-wsl-2-use-hyper-v-)
+
 ### WSL has no network connection on my work machine or in an Enterprise environment
 
 Business or Enterprise environments may have [Windows Defender Firewall settings configured](/windows/security/threat-protection/windows-firewall/best-practices-configuring) to block unauthorized network traffic. If [local rule merging](/openspecs/windows_protocols/ms-gpfas/2c979624-900a-4b6e-b4ef-09b387cd62ab) is set to "No" then WSL networking will not work by default, and your administrator will need to add a firewall rule to allow it.
@@ -241,6 +263,8 @@ If IPv6 must be disabled on the host system, we recommend using Powershell to do
 
 
 ### WSL has no network connectivity once connected to a VPN
+
+If WSL has no network connection even when the VPN is disconnected, first check that [Virtual Machine Platform is enabled](#wsl-has-no-network-connection-because-virtual-machine-platform-is-not-enabled).
 
 If after connecting to a VPN on Windows, bash loses network connectivity, try this workaround from within bash. This workaround will allow you to manually override the DNS resolution through `/etc/resolv.conf`.
 
@@ -688,6 +712,8 @@ sudo update-locale LANG=en_US.UTF8
 5. Reinstall the Linux distribution from the Microsoft Store
 
 ### No internet access in WSL
+
+First check that [Virtual Machine Platform is enabled](#wsl-has-no-network-connection-because-virtual-machine-platform-is-not-enabled). WSL 2 may have no network connection without it.
 
 Some users have reported issues with specific firewall applications blocking internet access in WSL.  The firewalls reported are:
 
