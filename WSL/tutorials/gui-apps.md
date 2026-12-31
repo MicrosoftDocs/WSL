@@ -33,6 +33,7 @@ You can now integrate both Windows and Linux applications into your workflow for
   - [**Intel** GPU driver](https://downloadcenter.intel.com)
   - [**AMD** GPU driver](https://www.amd.com/support/download/drivers.html)
   - [**NVIDIA** GPU driver](https://www.nvidia.com/drivers)
+  - [**Qualcomm** Adreno GPU driver](https://softwarecenter.qualcomm.com/catalog/item/Windows_Graphics_Driver) (Snapdragon X Series). For other Snapdragon devices, use Windows Update or your device manufacturer's website.
 
   > [!NOTE]
   > Install the Windows version of the driver, on Windows. Don't install a Linux display driver inside your WSL distribution. For NVIDIA GPUs, you don't need the CUDA Toolkit to run Linux GUI apps. To use CUDA in WSL, see the [NVIDIA CUDA on WSL User Guide](https://docs.nvidia.com/cuda/wsl-user-guide/index.html).
