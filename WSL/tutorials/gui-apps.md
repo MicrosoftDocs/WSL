@@ -33,6 +33,7 @@ You can now integrate both Windows and Linux applications into your workflow for
   - [**Intel** GPU driver](https://downloadcenter.intel.com)
   - [**AMD** GPU driver](https://www.amd.com/support/download/drivers.html)
   - [**NVIDIA** GPU driver](https://www.nvidia.com/drivers)
+  - [**Qualcomm** Adreno GPU driver](https://softwarecenter.qualcomm.com/catalog/item/Windows_Graphics_Driver) (Snapdragon X Series). For other Snapdragon devices, use Windows Update or your device manufacturer's website.
 
 ### Fresh install - No prior WSL installation
 
