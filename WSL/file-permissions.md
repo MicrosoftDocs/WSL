@@ -2,7 +2,7 @@
 title: File Permissions for WSL
 description: Understanding how WSL determines file permissions in Windows
 keywords: File permissions, bash, wsl, wsl2, windows, windows subsystem for linux, windows subsystem, ubuntu, debian, suse, windows 10
-ms.date: 09/27/2021
+ms.date: 12/29/2026
 ms.topic: article
 ---
 
@@ -41,7 +41,7 @@ The result depends on if the file already has existing metadata.
 
 ##### DrvFS file does not have metadata (default)
 
-If the file has no metadata associated with it then we translate the effective permissions of the Windows user to read/write/execute bits and set them to this as the same value for user, group, and other. For example, if your Windows user account has read and execute access but not write access to the file then this will be shown as `r-x` for user, group and other. If the file has the 'Read Only' attribute set in Windows then we do not grant write access in Linux.
+If the file has no metadata associated with it then we translate the effective permissions of the Windows user to read/write/execute bits and set them to this as the same value for user, group, and other. For example, if your Windows user account has read and execute access but not write access to the file then this will be shown as `r-x` for user, group and other. If the file has the 'Read Only' attribute set in Windows then we do not grant write access in Linux. Any `umask`, `fmask`, or `dmask` mount options are then applied to remove permissions from the result.
 
 ##### The file has metadata
 
@@ -71,7 +71,7 @@ The Windows permissions of the newly created file will be the same as if you cre
 
 ##### Metadata is enabled
 
-The file's permission bits are set to follow the Linux umask, and the file will be saved with metadata.
+The file's permission bits are set to follow the Linux umask of the process that creates it (not the `umask` mount option), and the file will be saved with metadata.
 
 #### Which Linux user and Linux group owns the file?
 
@@ -99,6 +99,6 @@ Any files created, modified, or accessed in the Linux root file system follow st
 
 ## Configuring file permissions
 
-You can configure your file permissions inside of your Windows drives using the mount options in wsl.conf. The mount options allow you to set `umask`, `dmask` and `fmask` permissions masks. The `umask` is applied to all files, the `dmask` is applied just to directories and the `fmask` is applied just to files. These permission masks are then put through a logical OR operation when being applied to files, e.g: If you have a `umask` value of `023` and an `fmask` value of `022` then the resulting permissions mask for files will be `023`.
+You can configure your file permissions inside of your Windows drives using the mount options in wsl.conf. The mount options allow you to set `umask`, `dmask` and `fmask` permissions masks. The `umask` is applied to all files, the `dmask` is applied just to directories and the `fmask` is applied just to files. These permission masks are then put through a logical OR operation when being applied to files, e.g: If you have a `umask` value of `023` and an `fmask` value of `022` then the resulting permissions mask for files will be `023`. The masks apply to both existing and new files that have no WSL metadata, whether or not the `metadata` option is enabled.
 
 Learn more: [Per distribution configuration options with wsl.conf](./wsl-config.md#wslconf).
