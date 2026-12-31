@@ -2,7 +2,7 @@
 title: Import any Linux distribution to use with WSL
 description: Learn how to import any Linux distribution to use with the Windows Subsystem for Linux.
 keywords: BashOnWindows, bash, wsl, windows, windows subsystem, distro, custom
-ms.date: 09/27/2021
+ms.date: 12/30/2026
 ms.topic: how-to
 ms.custom: sfi-image-nochange
 ---
@@ -20,7 +20,7 @@ First you'll need to obtain a tar file that contains all the Linux binaries for 
 You can obtain a tar file in a variety of ways, two of which include:
 
 - Download a provided tar file. You can find an example for Alpine in the "**:::no-loc text="Mini Root Filesystem":::**" section of the [Alpine Linux downloads](https://alpinelinux.org/downloads/) site.
-- Find a Linux distribution container and export an instance as a tar file. The example below will show this process using the [CentOS container](https://hub.docker.com/_/centos).
+- Find a Linux distribution container and export an instance as a tar file. The example below will show this process using the [CentOS container](https://quay.io/repository/centos/centos).
 
 ### Obtaining a tar file for CentOS example
 
@@ -29,18 +29,21 @@ In this example, we'll use Docker inside of a WSL distribution to obtain the tar
 #### Prerequisites
 
 - You must have [WSL enabled with a Linux distribution installed running WSL 2](./install-manual.md).
-- You must have [Docker Desktop for Windows installed with the WSL 2 engine enabled and integration checked](./tutorials/wsl-containers.md#install-docker-desktop) See the [Docker Desktop license agreement](https://docs.docker.com/subscription/#docker-desktop-license-agreement) for updates on the terms of use.
+- You must have [Docker Desktop for Windows installed with the WSL 2 engine enabled and integration checked](https://docs.docker.com/desktop/features/wsl/). See the [Docker Desktop license agreement](https://docs.docker.com/subscription/#docker-desktop-license-agreement) for updates on the terms of use.
 
 #### Export the tar from a container
 
 1. Open the command line (Bash) for a Linux distribution that you've already installed from the Microsoft Store (Ubuntu in this example).
 
-2. Ensure you have Docker Desktop running (Or if you have Docker installed in the WSL distro start the service with `sudo service docker start` )
+2. Ensure Docker is running:
 
-3. Run the CentOS container inside Docker:
+    - If you use Docker Desktop, start it from Windows and check that your distribution is enabled under **Settings** > **Resources** > **WSL Integration**. Don't run `sudo service docker start`, as Docker Desktop doesn't install a `docker` service in your distribution.
+    - If you installed Docker Engine directly inside the WSL distribution instead, start it with `sudo service docker start`.
+
+3. Run the CentOS container inside Docker. On x64 PCs, CentOS Stream 10 requires a CPU that supports x86-64-v3 (including AVX2):
 
     ```bash
-    docker run -t --name wsl_export centos ls /
+    docker run -t --name wsl_export quay.io/centos/centos:stream10 ls /
     ```
 
 4. Export the container ID to a tar file on your mounted c-drive:
@@ -48,8 +51,6 @@ In this example, we'll use Docker inside of a WSL distribution to obtain the tar
     ```bash
     docker export wsl_export > /mnt/c/temp/centos.tar
     ```
-
-    ![Example of running the commands above](./media/run-any-distro-tarfile.png)
 
 5. Clean up the container
 
@@ -69,6 +70,12 @@ Options:
     --version <Version>
     --vhd
 ```
+
+All three arguments are required:
+
+- `<Distro>`: The name to give the new distribution. You choose this name; it doesn't need to appear in the list of distributions available to install.
+- `<InstallLocation>`: The folder where WSL will store the distribution's files.
+- `<FileName>`: The path to the tar file to import, or to a virtual disk file if you use the `--vhd` option.
 
 ### Importing CentOS example
 
