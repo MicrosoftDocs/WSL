@@ -1,7 +1,7 @@
 ---
 title: Basic commands for WSL
 description: Reference for the basic commands included with Windows Subsystem for Linux (WSL).
-ms.date: 12/01/2025
+ms.date: 12/30/2026
 ms.topic: article
 ---
 
@@ -79,10 +79,12 @@ To set the default Linux distribution that WSL commands will use to run, replace
 ## Start WSL in user home directory
 
 ```powershell
-wsl ~
+wsl --cd "~"
 ```
 
-The `~` can be used with wsl to start in the user's home directory. To jump from any directory back to home from within a WSL command prompt, you can use the command: `cd ~`.
+Starts WSL in the Linux user's home directory. Keep the quotation marks: without them, PowerShell 7.6 and later replaces `~` with your Windows home directory before running `wsl`. In Windows Command Prompt or Windows PowerShell 5.1, you can also use the shorter `wsl ~`.
+
+To jump from any directory back to home from within a WSL command prompt, you can use the command: `cd ~`.
 
 ## Run a specific Linux distribution from PowerShell or CMD
 
