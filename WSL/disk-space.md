@@ -1,7 +1,7 @@
 ---
 title: How to manage WSL disk space
 description: Learn how to check the amount of disk space available, expand the size of the Virtual Hard Disk (VHD), repair a VHD mounting or read-only error, and locate the .vhdx file and disk path for Linux distributions installed with WSL 2.
-ms.date: 02/05/2025
+ms.date: 12/30/2026
 ms.topic: how-to
 ---
 
@@ -45,17 +45,19 @@ If you see that you are near to reaching the available amount of disk space allo
 
 ## How to expand the size of your WSL 2 Virtual Hard Disk
 
-To expand the VHD size for a Linux distribution beyond the default 1TB maximum amount of allocated disk space, you can use the `wsl --manage` command or follow the manual steps below. (Earlier WSL releases max default may be set to 512GB or 256GB).
+To expand the VHD size for a Linux distribution beyond the default 1TB maximum amount of allocated disk space, we recommend using the `wsl --manage` command, which checks the file system and resizes it without starting the distribution. Only use the manual steps if you cannot update to WSL 2.5 or higher. (Earlier WSL releases max default may be set to 512GB or 256GB).
 
 ### Expand VHD size using `wsl --manage`
 
-The `wsl --manage` command is only available to WSL releases 2.5 and higher.
+The `--resize` option is only available to WSL releases 2.5 and higher. Run `wsl --version` to check your version, and `wsl --update` to update it.
 
 To resize the allocated space on your virtual disk:
 
 1. Terminate all WSL instances using the command `wsl.exe --shutdown`
 
-2. Run `wsl --manage <distribution name> --resize <memory string>`. Supported memory strings are of the form `<Memory Value>B/M/MB/G/GB/T/TB`. Decimal values are currently unsupported (e.g. `2.5TB`).
+2. Back up the distribution: `wsl --export <distribution-name> <backup-file>.vhdx --vhd`
+
+3. Run `wsl --manage <distribution-name> --resize <memory string>`. The new size must be larger than the current maximum size, because a smaller value shrinks the disk. Supported memory strings are of the form `<Memory Value>B/M/MB/G/GB/T/TB`. Decimal values are currently unsupported (e.g. `2.5TB`).
 
 Output should look similar to the following:
 
@@ -70,75 +72,93 @@ The virtual drive (ext4.vhdx) for this Linux distribution has now successfully b
 
 ### Manual expansion
 
+> [!WARNING]
+> Back up your distribution before you follow these steps. If a step fails, the distribution may no longer start.
+
 To expand the VHD size for a Linux distribution using manual steps:
 
-1. Terminate all WSL instances using the command: `wsl.exe --shutdown`
+1. Back up the distribution: `wsl --export <distribution-name> <backup-file>.tar`
 
-2. Copy the directory path to the *ext4.vhdx* file associated with the Linux distribution installed on your machine. For help, see [How to locate the vhdx file and disk path for your Linux distribution](#how-to-locate-the-vhdx-file-and-disk-path-for-your-linux-distribution).
+2. Terminate all WSL instances using the command: `wsl.exe --shutdown`
 
-3. Open Windows Command Prompt with admin privileges and then open the [diskpart](/windows-server/administration/windows-commands/diskpart) command interpreter by entering:
+3. Copy the directory path to the *ext4.vhdx* file associated with the Linux distribution installed on your machine. For help, see [How to locate the vhdx file and disk path for your Linux distribution](#how-to-locate-the-vhdx-file-and-disk-path-for-your-linux-distribution).
+
+4. Open Windows Command Prompt with admin privileges and then open the [diskpart](/windows-server/administration/windows-commands/diskpart) command interpreter by entering:
 
       ```cmd
       diskpart
       ```
 
-4. You will now have a `DISKPART>` prompt. Enter the following command, replacing `<pathToVHD>` with the directory path to the `ext4.vhdx` file associated with the Linux distribution (copied in step #2).
+5. You will now have a `DISKPART>` prompt. Enter the following command, replacing `<pathToVHD>` with the directory path to the `ext4.vhdx` file associated with the Linux distribution (copied in step #3).
 
       ```cmd
       Select vdisk file="<pathToVHD>"
       ```
 
-5. Display the details associated with this virtual disk, including the **Virtual size**, representing the current maximum size the VHD is allocated:
+6. Display the details associated with this virtual disk, including the **Virtual size**, representing the current maximum size the VHD is allocated:
 
       ```cmd
       detail vdisk
       ```
 
-6. You will need to convert the **Virtual size** to megabytes. For example, if **Virtual size: 512 GB**, this is equal to **512000 MB**. The new value you enter must be greater than this original value. To double the virtual size of 512 GB to 1024 GB, you would enter the value in MB as: **1024000**. Be careful not to enter a value higher than you actually want as the process of reducing a virtual disk size is much more complicated.
-7. Enter the value for the new maximum size you want to allocate to this Linux distribution using the Windows Command Prompt `DISKPART>` prompt:
+7. You will need to convert the **Virtual size** to megabytes (1 GB = 1024 MB). For example, if **Virtual size: 512 GB**, this is equal to **524288 MB**. The new value you enter must be greater than this original value. To double the virtual size of 512 GB to 1024 GB, you would enter the value in MB as: **1048576**. Be careful not to enter a value higher than you actually want as the process of reducing a virtual disk size is much more complicated.
+8. Enter the value for the new maximum size you want to allocate to this Linux distribution using the Windows Command Prompt `DISKPART>` prompt:
 
       ```cmd
       expand vdisk maximum=<sizeInMegaBytes>
       ```
 
-8. Exit the `DISKPART>` prompt:
+9. Exit the `DISKPART>` prompt:
 
       ```cmd
       exit
       ```
 
-9. Launch this Linux distribution. *(Ensure it is running in WSL 2. You can confirm this using the command: `wsl.exe -l -v`. WSL 1 is not supported).*
-10. Make WSL aware that it can expand the file system size for this distribution by running these commands from your WSL distribution command line. You may see this message in response to the first **mount** command: "/dev: none already mounted on /dev." This message can safely be ignored.
+10. Launch this Linux distribution. *(Ensure it is running in WSL 2. You can confirm this using the command: `wsl.exe -l -v`. WSL 1 is not supported).*
+11. From your WSL distribution command line, find the name of the disk that holds this distribution. The output will look like `/dev/sdX` (with the X representing any other character).
 
     ```bash
-    sudo mount -t devtmpfs none /dev
-    mount | grep ext4
+    findmnt -n -o SOURCE /
     ```
 
-11. Copy the name of this entry, which will look like: `/dev/sdX` (with the X representing any other character).  In the following example the value of **X** is **b**:
+12. Expand the file system to fill the disk, replacing `<device>` with the name from the previous step:
 
     ```bash
-    sudo resize2fs /dev/sdb <sizeInMegabytes>M
+    sudo resize2fs <device>
     ```
 
-    Using the example from above, we changed the vhd size to **2048000**, so the command would be: `sudo resize2fs /dev/sdb 2048000M`.
+    If you see an error that the device does not exist, run `sudo mount -t devtmpfs none /dev` and try again.
 
     > [!NOTE]
-    > You may need to install **resize2fs**.  If so, you can use this command to install it:  `sudo apt install resize2fs`.
+    > You may need to install **resize2fs**.  If so, you can use this command to install it:  `sudo apt install e2fsprogs`.
 
     The output will look similar to the following:
 
     ```bash
     resize2fs 1.44.1 (24-Mar-2021)
-    Filesystem at /dev/sdb is mounted on /; on-line resizing required
+    Filesystem at /dev/sdd is mounted on /; on-line resizing required
     old_desc_blocks = 32, new_desc_blocks = 38
-    The filesystem on /dev/sdb is now 78643200 (4k) blocks long.
+    The filesystem on /dev/sdd is now 78643200 (4k) blocks long.
     ```
 
 The virtual drive (ext4.vhdx) for this Linux distribution has now successfully been expanded to the new size.
 
 > [!IMPORTANT]
 > We recommend that you do not modify, move, or access the WSL related files located inside of your `AppData` folder using Windows tools or editors. Doing so could cause your Linux distribution to become corrupted. If you would like to access your Linux files from Windows, that is possible via the path `\\wsl$\<distribution-name>\`. Open your WSL distribution and enter `explorer.exe .` to view that folder. To learn more, see the blog post: [Accessing Linux files from Windows](https://devblogs.microsoft.com/commandline/whats-new-for-wsl-in-windows-10-version-1903/#accessing-linux-files-from-windows).
+
+### If your distribution doesn't start after expanding the VHD
+
+Do not unregister the distribution, because that permanently deletes its disk. Instead, try to repair the file system and finish the resize:
+
+1. Terminate all WSL instances using the command: `wsl.exe --shutdown`
+
+2. Copy the distribution's *ext4.vhdx* file to a safe location. For help, see [How to locate the vhdx file and disk path for your Linux distribution](#how-to-locate-the-vhdx-file-and-disk-path-for-your-linux-distribution).
+
+3. Update to WSL 2.5 or higher: `wsl --update`
+
+4. Run `wsl --manage <distribution-name> --resize <memory string>`, using a size larger than the one you already set.
+
+If the distribution still doesn't start, see [How to repair a VHD mounting error](#how-to-repair-a-vhd-mounting-error), or file an issue in the [WSL product repo](https://github.com/microsoft/WSL/issues).
 
 ## How to repair a VHD mounting error
 
