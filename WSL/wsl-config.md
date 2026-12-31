@@ -1,7 +1,7 @@
 ---
 title: Advanced settings configuration in WSL
 description: A guide to the wsl.conf and .wslconfig files used for configuring settings when running multiple Linux distributions on Windows Subsystem for Linux.
-ms.date: 10/16/2026
+ms.date: 12/29/2026
 ms.topic: article
 ---
 
@@ -79,7 +79,7 @@ Setting different mount options for Windows drives (DrvFs) can control how file 
 |:----|:----|:----|
 | `uid` | The User ID used for the owner of all files | The default User ID of your WSL distro (on first installation this defaults to `1000`) |
 | `gid` | The Group ID used for the owner of all files | The default group ID of your WSL distro (on first installation this defaults to `1000`) |
-| `umask` | An octal mask of permissions to exclude for all files and directories | `022` |
+| `umask` | An octal mask of permissions to exclude for all files and directories | `000` |
 | `fmask` | An octal mask of permissions to exclude for all files | `000` |
 | `dmask` | An octal mask of permissions to exclude for all directories | `000` |
 | `metadata` | Whether metadata is added to Windows files to support Linux system permissions | `disabled` |
@@ -87,7 +87,9 @@ Setting different mount options for Windows drives (DrvFs) can control how file 
 
 By default, WSL sets the `uid` and `gid` to the value of the default user. For example, in Ubuntu, the default user is `uid=1000`, `gid=1000`. If this value is used to specify a different `gid` or `uid` option, the default user value will be overwritten. Otherwise, the default value will always be appended.
 
-The above umask, fmask, etc. options will only apply when the Windows drive is mounted with metadata. By default metadata is not enabled. You can [find more info about this here](./file-permissions.md).
+The `umask`, `fmask`, and `dmask` options apply to existing Windows files and directories as well as new ones. They remove permissions from the ones that WSL calculates from Windows permissions, and they don't change the Windows permissions themselves. For example, `umask=077` removes all group and other permissions.
+
+These options work with or without `metadata`. When `metadata` is enabled, a file that has WSL metadata uses the permissions stored in that metadata instead. Files created from Linux then get metadata, and their permissions follow the Linux [umask](https://en.wikipedia.org/wiki/Umask) of the process that creates them (`022` by default), not the `umask` mount option. For more information, see [File Permissions for WSL](./file-permissions.md).
 
 > [!NOTE]
 > The permission masks are put through a logical OR operation before being applied to files or directories.
