@@ -17,16 +17,16 @@ To maximize security in an enterprise environment, we recommend that you specify
 
 | Setting Name | Value | Description |
 | --- | --- | --- |
-| Allow the Inbox version of the Windows Subsystem for Linux | Disabled | When set to disabled, this policy disables the inbox version (optional component) of the Windows Subsystem For Linux. If this policy is disabled, only the store version of WSL can be used. [Learn more about the difference between Store WSL and Inbox WSL here](./compare-versions.md#wsl-in-the-microsoft-store) |
-| Allow WSL1 | Disabled | When set to disabled, this policy disables WSL1. When disabled, only WSL2 distributions can be used. |
-| Allow the debug shell | Disabled | When set to disabled, this policy disables the debug shell (wsl.exe --debug-shell). This policy only applies to Store WSL. |
-| Allow custom kernel configuration | Disabled | When set to disabled, this policy disables custom kernel configuration via .wslconfig (wsl2.kernel). This policy only applies to Store WSL. |
-| Allow kernel command line configuration | Disabled | When set to disabled, this policy disables kernel command line configuration via .wslconfig (wsl2.kernelCommandLine). This policy only applies to Store WSL. |
-| Allow custom system distribution configuration | Disabled | When set to disabled, this policy disables custom system distribution configuration via .wslconfig (wsl2.systemDistro). This policy only applies to Store WSL. |
-| Allow custom networking configuration | Disabled | When set to disabled, this policy disables custom networking configuration via .wslconfig (wsl2.networkingmode). This policy only applies to Store WSL. |
-| Allow user setting firewall configuration | Disabled | When set to disabled, this policy disables firewall configuration via .wslconfig (wsl2.firewall). This policy only applies to Store WSL. |
-| Allow nested virtualization | Disabled | When set to disabled, this policy disables nested virtualization configuration via .wslconfig (wsl2.nestedVirtualization). This policy only applies to Store WSL. |
-| Allow kernel debugging | Disabled | When set to disabled, this policy disables kernel debugging configuration via .wslconfig (wsl2.kernelDebugPort). This policy only applies to Store WSL. |
+| Allow the Inbox version of the Windows Subsystem for Linux (`AllowInboxWSL`) | Disabled | When set to disabled, this policy disables the inbox version (optional component) of the Windows Subsystem For Linux. If this policy is disabled, only the store version of WSL can be used. [Learn more about the difference between Store WSL and Inbox WSL here](./compare-versions.md#wsl-in-the-microsoft-store) |
+| Allow WSL1 (`AllowWSL1`) | Disabled | When set to disabled, this policy disables WSL1. When disabled, only WSL2 distributions can be used. |
+| Allow the debug shell (`AllowDebugShell`) | Disabled | When set to disabled, this policy disables the debug shell (wsl.exe --debug-shell). This policy only applies to Store WSL. |
+| Allow custom kernel configuration (`CustomKernelUserSettingConfigurable`) | Disabled | When set to disabled, this policy disables custom kernel configuration via .wslconfig (wsl2.kernel). This policy only applies to Store WSL. |
+| Allow kernel command line configuration (`CustomKernelCommandLineUserSettingConfigurable`) | Disabled | When set to disabled, this policy disables kernel command line configuration via .wslconfig (wsl2.kernelCommandLine). This policy only applies to Store WSL. |
+| Allow custom system distribution configuration (`CustomSystemDistroUserSettingConfigurable`) | Disabled | When set to disabled, this policy disables custom system distribution configuration via .wslconfig (wsl2.systemDistro). This policy only applies to Store WSL. |
+| Allow custom networking configuration (`CustomNetworkingUserSettingConfigurable`) | Disabled | When set to disabled, this policy disables custom networking configuration via .wslconfig (wsl2.networkingmode). This policy only applies to Store WSL. |
+| Allow user setting firewall configuration (`FirewallUserSettingConfigurable`) | Disabled | When set to disabled, this policy disables firewall configuration via .wslconfig (wsl2.firewall). This policy only applies to Store WSL. |
+| Allow nested virtualization (`NestedVirtualizationUserSettingConfigurable`) | Disabled | When set to disabled, this policy disables nested virtualization configuration via .wslconfig (wsl2.nestedVirtualization). This policy only applies to Store WSL. |
+| Allow kernel debugging (`KernelDebugUserSettingConfigurable`) | Disabled | When set to disabled, this policy disables kernel debugging configuration via .wslconfig (wsl2.kernelDebugPort). This policy only applies to Store WSL. |
 
 ## Control access to WSL
 
@@ -46,22 +46,22 @@ The last group of settings that end with `*UserSettingConfigurable` control acce
 
 | Setting Name | Description |
 | --- | --- |
-| Allow the Windows Subsystem For Linux | When set to disabled, this policy disables access to the Windows Subsystem For Linux for all users on the machine. |
-| Allow the Inbox version of the Windows Subsystem For Linux | When set to disabled, this policy disables the inbox version (optional component) of the Windows Subsystem For Linux. If this policy is disabled, only the store version of WSL can be used. |
-| Allow WSL1 | When set to disabled, this policy disables WSL1. When disabled, only WSL2 distributions can be used. |
-| Allow the debug shell | When set to disabled, this policy disables the debug shell (wsl.exe --debug-shell). This policy only applies to Store WSL. |
-| Allow passthrough disk mount | When set to disabled, this policy disables passthrough disk mounting in WSL2 (wsl.exe --mount). This policy only applies to Store WSL. |
-| Allow custom kernel configuration | When set to disabled, this policy disables custom kernel configuration via .wslconfig (wsl2.kernel). This policy only applies to Store WSL. |
-| Allow kernel command line configuration | When set to disabled, this policy disables kernel command line configuration via .wslconfig (wsl2.kernelCommandLine). This policy only applies to Store WSL. |
-| Allow custom system distribution configuration | When set to disabled, this policy disables custom system distribution configuration via .wslconfig (wsl2.systemDistro). This policy only applies to Store WSL. |
-| Allow custom networking configuration | When set to disabled, this policy disables custom networking configuration via .wslconfig (wsl2.networkingmode). This policy only applies to Store WSL. |
-| Allow user setting firewall configuration | When set to disabled, this policy disables firewall configuration via .wslconfig (wsl2.firewall). This policy only applies to Store WSL. |
-| Allow nested virtualization | When set to disabled, this policy disables nested virtualization configuration via .wslconfig (wsl2.nestedVirtualization). This policy only applies to Store WSL. |
-| Allow kernel debugging | When set to disabled, this policy disables kernel debugging configuration via .wslconfig (wsl2.kernelDebugPort). This policy only applies to Store WSL. |
+| Allow the Windows Subsystem For Linux (`AllowWSL`) | When set to disabled, this policy disables access to the Windows Subsystem For Linux for all users on the machine. |
+| Allow the Inbox version of the Windows Subsystem For Linux (`AllowInboxWSL`) | When set to disabled, this policy disables the inbox version (optional component) of the Windows Subsystem For Linux. If this policy is disabled, only the store version of WSL can be used. |
+| Allow WSL1 (`AllowWSL1`) | When set to disabled, this policy disables WSL1. When disabled, only WSL2 distributions can be used. |
+| Allow the debug shell (`AllowDebugShell`) | When set to disabled, this policy disables the debug shell (wsl.exe --debug-shell). This policy only applies to Store WSL. |
+| Allow passthrough disk mount (`AllowDiskMount`) | When set to disabled, this policy disables passthrough disk mounting in WSL2 (wsl.exe --mount). This policy only applies to Store WSL. |
+| Allow custom kernel configuration (`CustomKernelUserSettingConfigurable`) | When set to disabled, this policy disables custom kernel configuration via .wslconfig (wsl2.kernel). This policy only applies to Store WSL. |
+| Allow kernel command line configuration (`CustomKernelCommandLineUserSettingConfigurable`) | When set to disabled, this policy disables kernel command line configuration via .wslconfig (wsl2.kernelCommandLine). This policy only applies to Store WSL. |
+| Allow custom system distribution configuration (`CustomSystemDistroUserSettingConfigurable`) | When set to disabled, this policy disables custom system distribution configuration via .wslconfig (wsl2.systemDistro). This policy only applies to Store WSL. |
+| Allow custom networking configuration (`CustomNetworkingUserSettingConfigurable`) | When set to disabled, this policy disables custom networking configuration via .wslconfig (wsl2.networkingmode). This policy only applies to Store WSL. |
+| Allow user setting firewall configuration (`FirewallUserSettingConfigurable`) | When set to disabled, this policy disables firewall configuration via .wslconfig (wsl2.firewall). This policy only applies to Store WSL. |
+| Allow nested virtualization (`NestedVirtualizationUserSettingConfigurable`) | When set to disabled, this policy disables nested virtualization configuration via .wslconfig (wsl2.nestedVirtualization). This policy only applies to Store WSL. |
+| Allow kernel debugging (`KernelDebugUserSettingConfigurable`) | When set to disabled, this policy disables kernel debugging configuration via .wslconfig (wsl2.kernelDebugPort). This policy only applies to Store WSL. |
 | Configure default networking mode (`DefaultNetworkingMode`) | Specifies the default networking mode for WSL 2. Available options are None, NAT, Mirrored, and Consomme. |
-| Allow WSL container | When disabled, this policy blocks users and Windows applications from running Linux containers through WSL. Disabling it can break Windows applications that depend on Linux containers. |
-| Allow privileged WSL containers | Controls whether WSL containers can run in privileged mode or request additional Linux capabilities. When disabled, requests for privileged containers or additional capabilities are refused for all users and Windows applications. |
-| Allowlist for WSL container registries | When enabled, this policy limits WSL container image pulls to the listed registries. It applies to the WSL container CLI and applications that use the WSL container API. |
+| Allow WSL container (`AllowWSLContainer`) | When disabled, this policy blocks users and Windows applications from running Linux containers through WSL. Disabling it can break Windows applications that depend on Linux containers. |
+| Allow privileged WSL containers (`AllowWSLContainerPrivileged`) | Controls whether WSL containers can run in privileged mode or request additional Linux capabilities. When disabled, requests for privileged containers or additional capabilities are refused for all users and Windows applications. |
+| Allowlist for WSL container registries (`WSLContainerRegistryAllowlist`) | When enabled, this policy limits WSL container image pulls to the listed registries. It applies to the WSL container CLI and applications that use the WSL container API. |
 
 ## Set up with group policy
 
