@@ -238,7 +238,17 @@ sections:
       - question: |
           Will I be able to run WSL 2 and other 3rd party virtualization tools such as VMware, or VirtualBox?
         answer: |
-          Some 3rd party applications cannot work when Hyper-V is in use, which means they will not be able to run when WSL 2 is enabled, such as VMware and VirtualBox. However, recently both VirtualBox and VMware have released versions that support Hyper-V and WSL2. Learn more about [VirtualBox's changes here](https://www.virtualbox.org/wiki/Changelog-6.0) and [VMware's changes here](https://blogs.vmware.com/workstation/2020/01/vmware-workstation-tech-preview-20h1.html). For troubleshooting issues, take a look at the [VirtualBox issue discussions in the WSL repo on GitHub](https://github.com/MicrosoftDocs/WSL/issues?q=is%3Aissue+virtualbox+sort%3Acomments-desc). StackOverflow also offers a helpful tip: [How to get VirtualBox 6.0 and WSL working at the same time](https://stackoverflow.com/questions/58031941/how-to-get-virtualbox-6-0-and-wsl-working-at-the-same-time).
+          Yes, but with limitations. WSL 2 turns on the Windows hypervisor, so VMware and VirtualBox can no longer use your processor's virtualization features directly. Recent versions of both can run on top of the Windows hypervisor instead, but some features are unavailable and VMs may run slower.
+
+          **VMware Workstation** needs [version 15.5.5 or later](https://blogs.vmware.com/cloud-foundation/2020/05/28/vmware-workstation-now-supports-hyper-v-mode/) and Windows 10 version 2004 or later. Before you enable WSL 2 on a machine with existing VMware VMs:
+
+          - **Shut down suspended VMs.** A VM suspended before you enable WSL 2 may fail to resume afterward. The same applies to snapshots taken while a VM was running or suspended. See [VMware's suspend and resume limitations](https://techdocs.broadcom.com/us/en/vmware-cis/desktop-hypervisors/workstation-pro/26H1/using-vmware-workstation-pro/running-workstation-on-a-hyper-v-enabled-host/limitations-in-the-vms-suspend-resume-behaviour.html).
+          - **Check for VMs that use nested virtualization or CPU performance counters.** Neither is available to VMware VMs while the Windows hypervisor is running. A VM with **Virtualize Intel VT-x/EPT or AMD-V/RVI** or **Virtualize CPU performance counters** selected may not start until you clear those settings. See [VMware's list of limitations](https://techdocs.broadcom.com/us/en/vmware-cis/desktop-hypervisors/workstation-pro/26H1/using-vmware-workstation-pro/running-workstation-on-a-hyper-v-enabled-host/limitations-of-host-vbs-mode.html).
+          - **Turn on the Windows Hypervisor Platform feature.** VMware [requires it](https://techdocs.broadcom.com/us/en/vmware-cis/desktop-hypervisors/workstation-pro/26H1/using-vmware-workstation-pro/running-workstation-on-a-hyper-v-enabled-host/host-vbs-mode-compatibility-with-windows-version.html) when the Windows hypervisor is running. Installing WSL turns on Virtual Machine Platform, which is a separate feature.
+
+          **VirtualBox** added support in [version 6.0](https://www.virtualbox.org/wiki/Changelog-6.0), at reduced performance. See [VirtualBox's known issues](https://www.virtualbox.org/manual/topics/KnownIssues.html) and the [VirtualBox discussions in the WSL docs repo](https://github.com/MicrosoftDocs/WSL/issues?q=is%3Aissue+virtualbox+sort%3Acomments-desc). StackOverflow also offers a helpful tip: [How to get VirtualBox 6.0 and WSL working at the same time](https://stackoverflow.com/questions/58031941/how-to-get-virtualbox-6-0-and-wsl-working-at-the-same-time).
+
+          To give these tools direct access to the processor again, turn off the Windows features that use the hypervisor, including Virtual Machine Platform, and restart. WSL 2 won't run while they are off. WSL 1 still can, if its "Windows Subsystem for Linux" optional component is installed. To install it, run `wsl --install --enable-wsl1` before you turn these features off, because that command also turns on Virtual Machine Platform. Some Windows security features also depend on the hypervisor. See [Virtualization applications don't work together with Hyper-V](/troubleshoot/windows-client/application-management/virtualization-apps-not-work-with-hyper-v).
 
           We are consistently working on solutions to support third-party integration of Hyper-V. For example, we expose a set of APIs called [Hypervisor Platform](/virtualization/api/) that third-party virtualization providers can use to make their software compatible with Hyper-V. This lets applications use the Hyper-V architecture for their emulation such as [the Google Android Emulator](https://devblogs.microsoft.com/visualstudio/hyper-v-android-emulator-support/), and VirtualBox 6 and above which are both now compatible with Hyper-V.
 
@@ -275,7 +285,7 @@ sections:
            [1: Changelog for VirtualBox 6.0](https://www.virtualbox.org/wiki/Changelog-6.0)
            [2: Hyper-V API](/virtualization/api/)
            [3: Hyper-V Android emulator support](https://devblogs.microsoft.com/visualstudio/hyper-v-android-emulator-support/)
-           [4: VMware Workstation Tech Preview 20H1 — Hyper-V/Host VBS Support](https://blogs.vmware.com/workstation/2020/01/vmware-workstation-tech-preview-20h1.html)
+           [4: VMware Workstation 15.5 Now Supports Host Hyper-V Mode](https://blogs.vmware.com/cloud-foundation/2020/05/28/vmware-workstation-now-supports-hyper-v-mode/)
 
       - question: |
          Where can I provide feedback?
