@@ -208,7 +208,7 @@ Please enable the Virtual Machine Platform Windows feature and ensure virtualiza
     bcdedit /set hypervisorlaunchtype Auto
     ```
 
-6. Additionally, if you have 3rd party hypervisors installed (Such as VMware or VirtualBox) then please ensure you have these on the latest versions which can support HyperV ([VMware 15.5.5+](https://blogs.vmware.com/workstation/2020/05/vmware-workstation-now-supports-hyper-v-mode.html) and [VirtualBox 6+](https://www.virtualbox.org/wiki/Changelog-6.0)) or are turned off.
+6. Additionally, if you have 3rd party hypervisors installed (Such as VMware or VirtualBox) then please ensure you have these on the latest versions which can support HyperV ([VMware 15.5.5+](https://blogs.vmware.com/cloud-foundation/2020/05/28/vmware-workstation-now-supports-hyper-v-mode/) and [VirtualBox 6+](https://www.virtualbox.org/wiki/Changelog-6.0)) or are turned off. Some of their features are limited while WSL 2 is enabled. See the [FAQ on running WSL 2 with VMware or VirtualBox](./faq.yml#will-i-be-able-to-run-wsl-2-and-other-3rd-party-virtualization-tools-such-as-vmware--or-virtualbox-).
 
 7. If you are receiving this error on an Azure Virtual Machine, check to ensure that [Trusted Launch](/azure/virtual-machines/trusted-launch) is disabled. [Nested Virtualization is not supported on Azure virtual machines with Trusted Launch](/azure/virtual-machines/trusted-launch#unsupported-features).
 
